@@ -1,0 +1,101 @@
+IntegrationType,ProviderName,Slug,AuthMethod,DocumentationURL
+SAST,SonarQube,sonarqube,api_key,https://docs.sonarqube.org/latest/extend/web-api/
+SAST,Checkmarx,checkmarx,oauth2,https://checkmarx.atlassian.net/wiki/spaces/KC/pages/188113711/API+Reference
+SAST,Fortify SSC,fortify,token,https://www.microfocus.com/documentation/fortify-software-security-center/2220/SSC_Help/Content/API.htm
+SAST,Veracode,veracode,basic,https://docs.veracode.com/r/c_api_intro
+SAST,CodeQL,codeql,github_app,https://docs.github.com/en/code-security/codeql-cli
+SAST,Semgrep Cloud,semgrep,token,https://semgrep.dev/docs/api-reference/overview/
+SAST,Sonatype Lift,sonatype_lift,oauth2,https://docs.sonatype.com/
+SAST,Synopsys Coverity,coverity,token,https://sig-product-docs.synopsys.com/
+SAST,GitLab SAST,gitlab_sast,oauth2,https://docs.gitlab.com/ee/user/application_security/sast/
+SAST,Klocwork,klocwork,token,https://community.perforce.com/s/article/15513
+DAST,OWASP ZAP,owasp_zap,api_key,https://www.zaproxy.org/docs/api/
+DAST,Burp Enterprise,burp_enterprise,api_key,https://portswigger.net/burp/documentation/enterprise/api
+DAST,AppScan,appscan,api_key,https://cloud.appscan.com/swagger/
+DAST,Invicti (Netsparker),invicti,api_key,https://developer.invicti.com/reference/
+DAST,Tenable WebApp,tenable_webapp,api_key,https://developer.tenable.com/docs/api-overview
+DAST,StackHawk,stackhawk,token,https://docs.stackhawk.com/api-reference/
+DAST,Probely,probely,api_key,https://developers.probely.com/api/
+SCA,Snyk,snyk,token,https://snyk.docs.apiary.io/
+SCA,WhiteSource (Mend),whitesource,api_key,https://api.mend.io/docs
+SCA,DependencyTrack,dependencytrack,token,https://dependencytrack.org/api.html
+SCA,GitHub Dependabot,dependabot,github_app,https://docs.github.com/en/code-security/dependabot
+SCA,OWASP Dependency-Check,dependency_check,none,https://jeremylong.github.io/DependencyCheck/
+SCA,Anchore Enterprise,anchore,token,https://docs.anchore.com/current/docs/using/api/
+SCA,FOSSA,fossa,api_key,https://docs.fossa.com/docs/api-reference-introduction
+SCA,CycloneDX Hub,cyclonedx,token,https://cyclonedx.org/tool-center/
+CLOUD,Wiz,wiz,oauth2,https://api-docs.wiz.io/reference
+CLOUD,Prisma Cloud,prisma,token,https://pan.dev/prisma-cloud/api/cspm/
+CLOUD,Orca Security,orca,api_key,https://docs.orcasecurity.io/api-reference
+CLOUD,Lacework,lacework,jwt,https://docs.lacework.net/api/docs
+CLOUD,Trend Vision One,trend,oauth2,https://automation.trendmicro.com/
+CLOUD,AWS Security Hub,aws_securityhub,sigv4,https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html
+CLOUD,Azure Defender,azure_defender,oauth2,https://learn.microsoft.com/en-us/rest/api/securitycenter/
+CLOUD,GCP SCC,gcp_scc,service_account,https://cloud.google.com/security-command-center/docs/reference/rest
+CONTAINER,Trivy,trivy,none,https://aquasecurity.github.io/trivy/
+CONTAINER,Aqua Security,aqua,token,https://docs.aquasec.com/reference/api-overview
+CONTAINER,Sysdig Secure,sysdig,token,https://docs.sysdig.com/en/docs/api/
+CONTAINER,Qualys Container Security,qualys_cs,api_key,https://api.qualys.com/qps/rest/
+CONTAINER,JFrog Xray,jfrog_xray,token,https://jfrog.com/help/r/jfrog-rest-apis/xray-rest-apis
+IAC,Checkov,checkov,none,https://www.checkov.io/
+IAC,Terraform Cloud,terraform,token,https://developer.hashicorp.com/terraform/cloud-docs/api-docs
+IAC,Bridgecrew,bridgecrew,api_key,https://docs.bridgecrew.io/reference/introduction
+IAC,Mondoo,mondoo,token,https://mondoo.com/docs/api/
+IAC,Conftest,conftest,none,https://www.conftest.dev/
+API_SECURITY,42Crunch,42crunch,api_key,https://docs.42crunch.com/openapi
+API_SECURITY,Salt Security,salt_security,oauth2,https://docs.salt.security/docs
+API_SECURITY,Noname Security,noname,oauth2,https://docs.nonamesecurity.com/
+API_SECURITY,Wallarm,wallarm,token,https://docs.wallarm.com/api/
+API_SECURITY,Neosec,neosec,api_key,https://docs.neosec.com/
+THREAT_MODELING,IriusRisk,iriusrisk,api_key,https://api-docs.iriusrisk.com/
+THREAT_MODELING,ThreatModeler,threatmodeler,token,https://threatmodeler.com/api/
+THREAT_MODELING,Microsoft TMT,microsoft_tmt,none,https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool
+CODE_REVIEW,GitHub Code Review,github_review,github_app,https://docs.github.com/en/graphql
+CODE_REVIEW,GitLab Merge Requests,gitlab_review,oauth2,https://docs.gitlab.com/ee/api/merge_requests.html
+CODE_REVIEW,Bitbucket Cloud,bitbucket_review,oauth2,https://developer.atlassian.com/cloud/bitbucket/rest/api-group-pullrequests/
+CODE_REVIEW,Gerrit,gerrit,basic,https://gerrit-review.googlesource.com/Documentation/rest-api.html
+PEN_TEST,Cobalt,cobalt,api_key,https://docs.cobalt.io/api/
+PTAAS,Plextrac,plextrac,basic_auth,https://docs.plextrac.com/api/
+PEN_TEST,Dradis,dradis,token,https://dradisframework.com/api/
+PTAAS,Synack,synack,oauth2,https://api.synack.com/docs
+PTAAS,Bishop Fox CAST,bishopfox,token,https://bishopfox.com/api
+PTAAS,NetSPI Resolve,netspi,oauth2,https://help.netspi.com/api/
+RED_TEAM,Prelude,prelude,oauth2,https://docs.prelude.org/api/
+RED_TEAM,Caldera,caldera,token,https://caldera.readthedocs.io/en/latest/
+RED_TEAM,AttackIQ,attackiq,api_key,https://attackiq.com/api/
+BUG_BOUNTY,HackerOne,hackerone,oauth2,https://api.hackerone.com/docs/v1/
+BUG_BOUNTY,Bugcrowd,bugcrowd,oauth2,https://docs.bugcrowd.com/api/
+BUG_BOUNTY,Intigriti,intigriti,token,https://developer.intigriti.com/docs
+BUG_BOUNTY,YesWeHack,yeswehack,token,https://api.yeswehack.com/
+BUG_BOUNTY,Detectify Crowdsource,detectify_crowd,token,https://developer.detectify.com/
+COMMUNICATION,Slack,slack,oauth2,https://api.slack.com/web
+COMMUNICATION,Microsoft Teams,msteams,oauth2,https://learn.microsoft.com/en-us/graph/teams-concept-overview
+COMMUNICATION,Discord,discord,oauth2,https://discord.com/developers/docs/reference
+COMMUNICATION,PagerDuty,pagerduty,token,https://developer.pagerduty.com/api-reference/
+COMMUNICATION,ServiceNow,servicenow,oauth2,https://developer.servicenow.com/dev.do#!/reference/api
+COMMUNICATION,Jira Cloud,jira,oauth2,https://developer.atlassian.com/cloud/jira/platform/rest/v3/
+COMMUNICATION,Monday.com,monday,oauth2,https://developer.monday.com/api-reference/docs
+COMMUNICATION,Linear,linear,oauth2,https://developers.linear.app/docs/graphql/working-with-the-api
+COMMUNICATION,Notion,notion,oauth2,https://developers.notion.com/reference/intro
+COMMUNICATION,ClickUp,clickup,token,https://clickup.com/api
+COMMUNICATION,Asana,asana,oauth2,https://developers.asana.com/docs
+COMMUNICATION,Opsgenie,opsgenie,api_key,https://docs.opsgenie.com/docs/api-overview
+COMMUNICATION,VictorOps,victorops,token,https://portal.victorops.com/public/api-docs.html
+COMMUNICATION,Zendesk,zendesk,oauth2,https://developer.zendesk.com/api-reference/
+COMPLIANCE,Drata,drata,oauth2,https://developers.drata.com/reference/introduction
+COMPLIANCE,Vanta,vanta,token,https://api.vanta.com/docs
+COMPLIANCE,Secureframe,secureframe,token,https://developers.secureframe.com/reference
+COMPLIANCE,Tugboat Logic,tugboat_logic,token,https://help.tugboatlogic.com/hc/en-us/articles/4413603835539-APIs
+COMPLIANCE,AuditBoard,auditboard,token,https://auditboard.com/api
+COMPLIANCE,Hyperproof,hyperproof,oauth2,https://api.hyperproof.io/docs
+COMPLIANCE,OneTrust,onetrust,oauth2,https://developer.onetrust.com/
+SIEM,Splunk,splunk,token,https://docs.splunk.com/Documentation/Splunk/latest/RESTREF/RESTprolog
+SIEM,QRadar,qradar,token,https://www.ibm.com/docs/en/qradar-common?topic=api-rest
+SIEM,Elastic Security,elastic,token,https://www.elastic.co/guide/en/elasticsearch/reference/current/rest-apis.html
+SIEM,Chronicle Security,chronicle,oauth2,https://cloud.google.com/chronicle/docs/reference/rest
+SIEM,Azure Sentinel,azure_sentinel,oauth2,https://learn.microsoft.com/en-us/azure/sentinel/api-overview
+SIEM,Sumo Logic,sumologic,token,https://api.sumologic.com/docs
+SIEM,LogRhythm,logrhythm,token,https://docs.logrhythm.com/docs/rest-api
+SIEM,Exabeam,exabeam,token,https://docs.exabeam.com/docs/api/
+SIEM,Devo,devo,token,https://docs.devo.com/confluence/ndt/api-reference
+SIEM,Graylog,graylog,token,https://docs.graylog.org/docs/rest-api

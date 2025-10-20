@@ -1,0 +1,223 @@
+version: "3.9"
+
+services:
+  # PostgreSQL for Project Aegis
+  postgres-aegis:
+    image: postgres:15
+    container_name: aegis-postgres
+    environment:
+      POSTGRES_DB: aegis_db
+      POSTGRES_USER: aegis_user
+      POSTGRES_PASSWORD: ${AEGIS_DB_PASSWORD:-aegis_pass}
+    ports:
+      - "5432:5432"
+    volumes:
+      - aegis-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aegis_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - aegis-network
+
+  # PostgreSQL for Project Hermes
+  postgres-hermes:
+    image: postgres:15
+    container_name: hermes-postgres
+    environment:
+      POSTGRES_DB: hermes_db
+      POSTGRES_USER: hermes_user
+      POSTGRES_PASSWORD: ${HERMES_DB_PASSWORD:-hermes_pass}
+    ports:
+      - "5433:5432"
+    volumes:
+      - hermes-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hermes_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - aegis-network
+
+  # Redis for Celery and caching
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - aegis-network
+
+  # Project Aegis - Auth/Authz Service
+  aegis:
+    build:
+      context: ./Project Aegis
+      dockerfile: Dockerfile
+    container_name: aegis
+    environment:
+      DEBUG: ${DEBUG:-False}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-change-me-in-production}
+      DATABASE_URL: postgresql://aegis_user:${AEGIS_DB_PASSWORD:-aegis_pass}@postgres-aegis:5432/aegis_db
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      ALLOWED_HOSTS: localhost,aegis,127.0.0.1,host.docker.internal
+      CORS_ALLOWED_ORIGINS: http://localhost:3000,http://localhost:3003
+      AEGIS_SERVICE_SECRET: ${AEGIS_SERVICE_SECRET:-shared-secret-change-me}
+      JWT_AUDIENCE: gosentrix-api
+      JWT_ISSUER: aegis-auth
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres-aegis:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - aegis-network
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py collectstatic --noinput &&
+             gunicorn aegis.wsgi:application --bind 0.0.0.0:8000 --workers 4 --timeout 120"
+
+  # Project Aegis Celery Worker
+  aegis-celery:
+    build:
+      context: ./Project Aegis
+      dockerfile: Dockerfile
+    container_name: aegis-celery
+    environment:
+      DATABASE_URL: postgresql://aegis_user:${AEGIS_DB_PASSWORD:-aegis_pass}@postgres-aegis:5432/aegis_db
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+    depends_on:
+      - postgres-aegis
+      - redis
+      - aegis
+    networks:
+      - aegis-network
+    command: celery -A aegis worker -l info
+
+  # Project Hermes - Integration Lifecycle Service
+  hermes:
+    build:
+      context: ./Project Hermes
+      dockerfile: Dockerfile
+    container_name: hermes
+    environment:
+      DEBUG: ${DEBUG:-False}
+      SECRET_KEY: ${HERMES_SECRET_KEY:-change-me-in-production}
+      DB_NAME: hermes_db
+      DB_USER: hermes_user
+      DB_PASSWORD: ${HERMES_DB_PASSWORD:-hermes_pass}
+      DB_HOST: postgres-hermes
+      DB_PORT: 5432
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      AEGIS_API_URL: http://aegis:8000
+      AEGIS_SERVICE_SECRET: ${AEGIS_SERVICE_SECRET:-shared-secret-change-me}
+      AEGIS_JWT_AUDIENCE: gosentrix-api
+      ALLOWED_HOSTS: localhost,hermes,127.0.0.1,host.docker.internal
+      CORS_ALLOWED_ORIGINS: http://localhost:3000,http://localhost:3003
+      LOG_LEVEL: INFO
+    ports:
+      - "8001:8001"
+    depends_on:
+      postgres-hermes:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      aegis:
+        condition: service_started
+    networks:
+      - aegis-network
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py collectstatic --noinput &&
+             gunicorn hermes_service.wsgi:application --bind 0.0.0.0:8001 --workers 4 --timeout 120"
+
+  # Project Hermes Celery Worker
+  hermes-celery:
+    build:
+      context: ./Project Hermes
+      dockerfile: Dockerfile
+    container_name: hermes-celery
+    environment:
+      DB_NAME: hermes_db
+      DB_USER: hermes_user
+      DB_PASSWORD: ${HERMES_DB_PASSWORD:-hermes_pass}
+      DB_HOST: postgres-hermes
+      DB_PORT: 5432
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      AEGIS_API_URL: http://aegis:8000
+      AEGIS_SERVICE_SECRET: ${AEGIS_SERVICE_SECRET:-shared-secret-change-me}
+    depends_on:
+      - postgres-hermes
+      - redis
+      - hermes
+    networks:
+      - aegis-network
+    command: celery -A hermes_service worker -l info
+
+  # Project Hermes Celery Beat (Scheduler)
+  hermes-celery-beat:
+    build:
+      context: ./Project Hermes
+      dockerfile: Dockerfile
+    container_name: hermes-celery-beat
+    environment:
+      DB_NAME: hermes_db
+      DB_USER: hermes_user
+      DB_PASSWORD: ${HERMES_DB_PASSWORD:-hermes_pass}
+      DB_HOST: postgres-hermes
+      DB_PORT: 5432
+      CELERY_BROKER_URL: redis://redis:6379/1
+    depends_on:
+      - postgres-hermes
+      - redis
+      - hermes
+    networks:
+      - aegis-network
+    command: celery -A hermes_service beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+
+  # Kong API Gateway (Optional - for production)
+  # kong:
+  #   image: kong:3.4-alpine
+  #   container_name: kong
+  #   environment:
+  #     KONG_DATABASE: "off"
+  #     KONG_DECLARATIVE_CONFIG: /kong/kong.yml
+  #     KONG_PROXY_ACCESS_LOG: /dev/stdout
+  #     KONG_ADMIN_ACCESS_LOG: /dev/stdout
+  #     KONG_PROXY_ERROR_LOG: /dev/stderr
+  #     KONG_ADMIN_ERROR_LOG: /dev/stderr
+  #   volumes:
+  #     - ./Project Cassini/kong:/kong:ro
+  #   ports:
+  #     - "8002:8000"
+  #     - "8443:8443"
+  #     - "8444:8001"
+  #   depends_on:
+  #     - aegis
+  #     - hermes
+  #   networks:
+  #     - aegis-network
+
+networks:
+  aegis-network:
+    driver: bridge
+
+volumes:
+  aegis-postgres-data:
+  hermes-postgres-data:
+  redis-data:
+

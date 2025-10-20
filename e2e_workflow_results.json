@@ -1,0 +1,63 @@
+{
+  "lineage": {
+    "workflow_id": "e2e-workflow-a0bc2c13",
+    "start_time": "2025-10-17T03:49:18.395322+00:00",
+    "hermes": {
+      "connector_id": "8e51b640-3435-4683-9710-a9669abfa726",
+      "connector_name": "E2E Test SonarQube Connector",
+      "findings_count": 3,
+      "findings": [
+        {
+          "id": "40ff4aff-0990-4d51-a568-8481a07b3be8",
+          "title": "SQL Injection Vulnerability",
+          "severity": "high"
+        },
+        {
+          "id": "49b42704-7b95-43b4-80ae-9ae6a0b15bc3",
+          "title": "Cross-Site Scripting (XSS)",
+          "severity": "medium"
+        },
+        {
+          "id": "75de5c37-379f-434e-9832-2db90862a829",
+          "title": "Hardcoded Password",
+          "severity": "critical"
+        }
+      ]
+    },
+    "pioneer": {
+      "batch_id": "pioneer-batch-5e64c79e",
+      "accepted": 3,
+      "rejected": 0,
+      "processing_time": "2.5s"
+    },
+    "magellan": {
+      "export_id": "magellan-f7348b12",
+      "findings_received": 3,
+      "analytics_processed": true
+    }
+  },
+  "analytics": {
+    "report_id": "analytics-report-55992596",
+    "generated_at": "2025-10-17T03:49:18.395332+00:00",
+    "summary": {
+      "total_findings": 3,
+      "severity_distribution": {
+        "HIGH": 1,
+        "MEDIUM": 1,
+        "CRITICAL": 1
+      },
+      "category_distribution": {
+        "sast": 3
+      },
+      "asset_distribution": {
+        "REPOSITORY": 3
+      }
+    },
+    "insights": [
+      "Total findings processed: 3",
+      "Most common severity: HIGH",
+      "Most common category: sast",
+      "Most common asset type: REPOSITORY"
+    ]
+  }
+}

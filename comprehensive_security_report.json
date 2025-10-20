@@ -1,0 +1,231 @@
+{
+  "timestamp": "2025-10-17T04:12:56.009347+00:00",
+  "summary": {
+    "total_tests": 30,
+    "total_vulnerabilities": 4,
+    "severity_counts": {
+      "HIGH": 1,
+      "MEDIUM": 1,
+      "LOW": 2
+    }
+  },
+  "vulnerabilities": [
+    {
+      "type": "Business Logic Flaw",
+      "severity": "HIGH",
+      "description": "Oversized batch processing allowed",
+      "test": "oversized_batch_processing"
+    },
+    {
+      "type": "Throughput",
+      "severity": "MEDIUM",
+      "description": "Low throughput: 0.0 req/s",
+      "test": "throughput"
+    },
+    {
+      "type": "Security Headers",
+      "severity": "LOW",
+      "description": "Missing or incorrect security headers",
+      "test": "security_headers",
+      "missing": [
+        "Strict-Transport-Security"
+      ]
+    },
+    {
+      "type": "API Error Handling",
+      "severity": "LOW",
+      "description": "Inconsistent error handling",
+      "test": "api_error_handling",
+      "issues": [
+        "POST /findings/: expected 400, got 403",
+        "PUT /findings/999999/: expected 404, got 403",
+        "DELETE /findings/999999/: expected 404, got 403"
+      ]
+    }
+  ],
+  "test_results": {
+    "business_logic": [
+      {
+        "test": "duplicate_finding_creation",
+        "result": "ERROR",
+        "details": "Invalid field name(s) for model IntegrationProvider: 'description'."
+      },
+      {
+        "test": "export_race_condition",
+        "result": "ERROR",
+        "details": "Invalid field name(s) for model IntegrationProvider: 'description'."
+      },
+      {
+        "test": "batch_processing_edge_cases",
+        "result": "PASS",
+        "details": "Edge cases handled correctly"
+      },
+      {
+        "test": "tenant_isolation_bypass",
+        "result": "ERROR",
+        "details": "Invalid field name(s) for model IntegrationProvider: 'description'."
+      },
+      {
+        "test": "data_integrity_violations",
+        "result": "ERROR",
+        "details": "Invalid field name(s) for model IntegrationProvider: 'description'."
+      }
+    ],
+    "input_validation": [
+      {
+        "test": "sql_injection",
+        "result": "PASS",
+        "details": "Vulnerabilities: 0"
+      },
+      {
+        "test": "xss_attacks",
+        "result": "PASS",
+        "details": "Vulnerabilities: 0"
+      },
+      {
+        "test": "path_traversal",
+        "result": "PASS",
+        "details": "Vulnerabilities: 0"
+      },
+      {
+        "test": "command_injection",
+        "result": "PASS",
+        "details": "Vulnerabilities: 0"
+      },
+      {
+        "test": "json_injection",
+        "result": "PASS",
+        "details": "Vulnerabilities: 0"
+      }
+    ],
+    "escalation_attacks": [
+      {
+        "test": "horizontal_privilege_escalation",
+        "result": "PASS",
+        "details": "Horizontal privilege escalation prevented"
+      },
+      {
+        "test": "vertical_privilege_escalation",
+        "result": "PASS",
+        "details": "Vulnerable endpoints: 0"
+      },
+      {
+        "test": "authorization_bypass",
+        "result": "PASS",
+        "details": "Authorization working correctly"
+      },
+      {
+        "test": "role_confusion",
+        "result": "PASS",
+        "details": "Role confusion prevented"
+      },
+      {
+        "test": "token_manipulation",
+        "result": "PASS",
+        "details": "Vulnerable tokens: 0"
+      }
+    ],
+    "load_testing": [
+      {
+        "test": "concurrent_requests",
+        "result": "PASS",
+        "details": "Success rate: 100%, Avg response: 0.032s"
+      },
+      {
+        "test": "large_payload_handling",
+        "result": "FAIL",
+        "details": "Response time: 0.003s, Status: 403"
+      },
+      {
+        "test": "memory_usage",
+        "result": "ERROR",
+        "details": "No module named 'psutil'"
+      },
+      {
+        "test": "response_time",
+        "result": "PASS",
+        "details": "Tested 4 endpoints"
+      },
+      {
+        "test": "throughput",
+        "result": "FAIL",
+        "details": "Throughput: 0.0 req/s"
+      }
+    ],
+    "security_tests": [
+      {
+        "test": "authentication_bypass",
+        "result": "PASS",
+        "details": "Bypass techniques: 0"
+      },
+      {
+        "test": "session_management",
+        "result": "PASS",
+        "details": "Session management working correctly"
+      },
+      {
+        "test": "csrf_protection",
+        "result": "PASS",
+        "details": "CSRF protection working correctly"
+      },
+      {
+        "test": "information_disclosure",
+        "result": "PASS",
+        "details": "No information disclosure detected"
+      },
+      {
+        "test": "security_headers",
+        "result": "FAIL",
+        "details": "Missing headers: 1"
+      }
+    ],
+    "api_security": [
+      {
+        "test": "api_rate_limiting",
+        "result": "PASS",
+        "details": "Rate limit triggered after 1 requests"
+      },
+      {
+        "test": "api_versioning",
+        "result": "PASS",
+        "details": "Accessible versions: []"
+      },
+      {
+        "test": "api_documentation",
+        "result": "PASS",
+        "details": "Exposed docs: 0"
+      },
+      {
+        "test": "api_error_handling",
+        "result": "FAIL",
+        "details": "Issues: 3"
+      },
+      {
+        "test": "api_input_validation",
+        "result": "PASS",
+        "details": "Issues: 0"
+      }
+    ]
+  },
+  "performance_metrics": {
+    "concurrent_requests": {
+      "successful": 100,
+      "total": 100,
+      "success_rate": 1.0,
+      "avg_response_time": 0.031626405715942385,
+      "max_response_time": 0.10175895690917969
+    },
+    "large_payload": {
+      "response_time": 0.002895832061767578,
+      "status_code": 403,
+      "payload_size": 10289
+    },
+    "response_times": {},
+    "throughput": {
+      "requests_per_second": 0.0,
+      "total_requests": 5760,
+      "successful_requests": 0,
+      "success_rate": 0.0
+    }
+  }
+}
